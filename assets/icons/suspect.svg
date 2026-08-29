@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 64 64"
+     fill="none">
+
+    <circle
+        cx="32"
+        cy="20"
+        r="10"
+        stroke="#f0b84b"
+        stroke-width="4"/>
+
+    <path
+        d="M14 54C14 42 21 35 32 35C43 35 50 42 50 54"
+        stroke="#f0b84b"
+        stroke-width="4"
+        stroke-linecap="round"/>
+
+</svg>
