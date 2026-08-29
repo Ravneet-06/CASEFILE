@@ -1,0 +1,507 @@
+/* =====================================================
+   CASEFILE
+   GLOBAL STYLE
+   DIGITAL INVESTIGATION TERMINAL
+   ===================================================== */
+
+:root {
+    --bg: #070B13;
+    --bg-soft: #0B1220;
+    --surface: #101927;
+    --surface-light: #172337;
+
+    --line: rgba(124, 150, 180, 0.20);
+    --line-bright: rgba(124, 150, 180, 0.35);
+
+    --text: #F1F4F7;
+    --text-soft: #9AA8BA;
+    --text-muted: #65758A;
+
+    --amber: #F4B942;
+    --amber-light: #FFD36A;
+
+    --red: #D95757;
+    --green: #55C78A;
+
+    --shadow: rgba(0, 0, 0, 0.5);
+}
+
+
+/* =====================================================
+   RESET
+   ===================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+html {
+    scroll-behavior: smooth;
+    background: var(--bg);
+}
+
+
+body {
+    min-height: 100vh;
+
+    font-family:
+        "Inter",
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    color: var(--text);
+
+    line-height: 1.6;
+
+    overflow-x: hidden;
+
+    background:
+
+        radial-gradient(
+            circle at 15% 10%,
+            rgba(50, 92, 145, 0.18),
+            transparent 28%
+        ),
+
+        radial-gradient(
+            circle at 85% 65%,
+            rgba(244, 185, 66, 0.055),
+            transparent 25%
+        ),
+
+        linear-gradient(
+            135deg,
+            #070B13,
+            #0A101C 45%,
+            #070B13
+        );
+
+    position: relative;
+}
+
+
+/* =====================================================
+   MOVING ATMOSPHERE
+   ===================================================== */
+
+body::before {
+
+    content: "";
+
+    position: fixed;
+
+    inset: -50%;
+
+    width: 200%;
+    height: 200%;
+
+    pointer-events: none;
+
+    z-index: -2;
+
+    background:
+        radial-gradient(
+            circle at 30% 30%,
+            rgba(70, 115, 170, 0.08),
+            transparent 20%
+        ),
+
+        radial-gradient(
+            circle at 70% 60%,
+            rgba(244, 185, 66, 0.035),
+            transparent 20%
+        );
+
+    animation:
+        atmosphereMove 18s ease-in-out infinite alternate;
+}
+
+
+@keyframes atmosphereMove {
+
+    0% {
+        transform: translate(-2%, -2%) scale(1);
+    }
+
+    50% {
+        transform: translate(2%, 1%) scale(1.04);
+    }
+
+    100% {
+        transform: translate(-1%, 3%) scale(1.02);
+    }
+}
+
+
+/* =====================================================
+   GRID OVERLAY
+   ===================================================== */
+
+body::after {
+
+    content: "";
+
+    position: fixed;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    z-index: 999;
+
+    opacity: 0.11;
+
+    background-image:
+
+        linear-gradient(
+            rgba(130, 155, 185, 0.10) 1px,
+            transparent 1px
+        ),
+
+        linear-gradient(
+            90deg,
+            rgba(130, 155, 185, 0.10) 1px,
+            transparent 1px
+        );
+
+    background-size: 70px 70px;
+
+    mask-image:
+        linear-gradient(
+            to bottom,
+            black,
+            transparent 85%
+        );
+}
+
+
+/* =====================================================
+   NAVIGATION
+   ===================================================== */
+
+.navbar {
+
+    height: 72px;
+
+    padding: 0 7%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 1000;
+
+    background:
+        rgba(7, 11, 19, 0.82);
+
+    border-bottom:
+        1px solid var(--line);
+
+    backdrop-filter:
+        blur(18px);
+}
+
+
+/* Animated navigation line */
+
+.navbar::after {
+
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+
+    bottom: -1px;
+
+    width: 0;
+
+    height: 2px;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--amber),
+            transparent
+        );
+
+    animation:
+        navLine 3s ease forwards;
+}
+
+
+@keyframes navLine {
+
+    from {
+        width: 0;
+    }
+
+    to {
+        width: 180px;
+    }
+}
+
+
+/* =====================================================
+   LOGO
+   ===================================================== */
+
+.logo {
+
+    color: var(--amber);
+
+    text-decoration: none;
+
+    font-family:
+        "Space Grotesk",
+        Arial,
+        sans-serif;
+
+    font-size: 23px;
+
+    font-weight: 800;
+
+    letter-spacing: 4px;
+
+    transition:
+        color 0.3s ease,
+        text-shadow 0.3s ease;
+}
+
+
+.logo:hover {
+
+    color: var(--amber-light);
+
+    text-shadow:
+        0 0 20px rgba(244, 185, 66, 0.35);
+}
+
+
+/* =====================================================
+   NAV LINKS
+   ===================================================== */
+
+.navbar nav {
+
+    display: flex;
+
+    gap: 30px;
+}
+
+
+.navbar nav a {
+
+    position: relative;
+
+    padding: 8px 0;
+
+    color: var(--text-soft);
+
+    text-decoration: none;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    letter-spacing: 1px;
+
+    transition:
+        color 0.3s ease;
+}
+
+
+.navbar nav a::before {
+
+    content: "";
+
+    position: absolute;
+
+    left: 50%;
+
+    bottom: -5px;
+
+    width: 4px;
+
+    height: 4px;
+
+    border-radius: 50%;
+
+    background: var(--amber);
+
+    transform:
+        translateX(-50%)
+        scale(0);
+
+    transition:
+        transform 0.3s ease;
+}
+
+
+.navbar nav a:hover {
+
+    color: var(--text);
+}
+
+
+.navbar nav a:hover::before {
+
+    transform:
+        translateX(-50%)
+        scale(1);
+}
+
+
+/* =====================================================
+   TYPOGRAPHY
+   ===================================================== */
+
+h1,
+h2,
+h3,
+h4 {
+
+    font-family:
+        "Space Grotesk",
+        Arial,
+        sans-serif;
+}
+
+
+.eyebrow {
+
+    color: var(--amber);
+
+    font-family:
+        "IBM Plex Mono",
+        monospace;
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+    letter-spacing: 3px;
+}
+
+
+/* =====================================================
+   FOOTER
+   ===================================================== */
+
+footer {
+
+    padding: 35px 7%;
+
+    background:
+        #060A11;
+
+    border-top:
+        1px solid var(--line);
+}
+
+
+.footer-content {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+}
+
+
+.footer-content h3 {
+
+    color: var(--amber);
+
+    font-size: 16px;
+
+    letter-spacing: 3px;
+}
+
+
+.footer-content p {
+
+    color: var(--text-muted);
+
+    font-size: 12px;
+}
+
+
+.copyright {
+
+    text-align: right;
+}
+
+
+/* =====================================================
+   RESPONSIVE
+   ===================================================== */
+
+@media (max-width: 650px) {
+
+    .navbar {
+
+        padding: 0 5%;
+    }
+
+    .navbar nav {
+
+        gap: 15px;
+    }
+
+    .navbar nav a {
+
+        font-size: 11px;
+    }
+
+    .footer-content {
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 15px;
+    }
+
+    .copyright {
+
+        text-align: left;
+    }
+}
+
+
+/* =====================================================
+   REDUCED MOTION
+   ===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+
+        animation-duration:
+            0.01ms !important;
+
+        animation-iteration-count:
+            1 !important;
+
+        transition-duration:
+            0.01ms !important;
+    }
+}
