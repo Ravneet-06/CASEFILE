@@ -1,0 +1,741 @@
+/* =====================================================
+   CASEFILE
+   CASE ARCHIVE
+   ===================================================== */
+
+.cases-header {
+
+    padding:
+        100px 7% 70px;
+
+    text-align: center;
+
+    position: relative;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(244,185,66,0.08),
+            transparent 35%
+        ),
+
+        linear-gradient(
+            180deg,
+            #0B1423,
+            #080E18
+        );
+}
+
+
+.cases-header::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 500px;
+
+    height: 500px;
+
+    border:
+        1px solid
+        rgba(244,185,66,0.08);
+
+    border-radius: 50%;
+
+    left: 50%;
+
+    top: 50%;
+
+    transform:
+        translate(-50%, -50%);
+
+    animation:
+        headerRing 8s linear infinite;
+}
+
+
+@keyframes headerRing {
+
+    to {
+        transform:
+            translate(-50%, -50%)
+            rotate(360deg);
+    }
+}
+
+
+.cases-header h1 {
+
+    position: relative;
+
+    z-index: 2;
+
+    margin-bottom: 18px;
+
+    font-size:
+        clamp(44px, 6vw, 68px);
+
+    letter-spacing: -2px;
+}
+
+
+.cases-header > p:last-child {
+
+    max-width: 650px;
+
+    margin: 0 auto;
+
+    position: relative;
+
+    z-index: 2;
+
+    color: var(--text-soft);
+
+    font-size: 16px;
+}
+
+
+/* =====================================================
+   CASE SECTION
+   ===================================================== */
+
+.cases-section {
+
+    padding:
+        60px 7% 120px;
+
+    background:
+        linear-gradient(
+            180deg,
+            #080E18,
+            #070C14
+        );
+}
+
+
+/* =====================================================
+   GRID
+   ===================================================== */
+
+.cases-grid {
+
+    max-width: 1150px;
+
+    margin: 0 auto;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 35px;
+}
+
+
+/* =====================================================
+   CASE FILE
+   ===================================================== */
+
+.case-item {
+
+    min-height: 460px;
+
+    padding: 38px;
+
+    position: relative;
+
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            145deg,
+            #142238,
+            #0D1727
+        );
+
+    border:
+        1px solid
+        rgba(119,149,184,0.25);
+
+    border-radius: 12px;
+
+    box-shadow:
+        0 25px 60px
+        rgba(0,0,0,0.35);
+
+    animation:
+        caseFloat 5s ease-in-out infinite;
+
+    transition:
+        transform 0.5s ease,
+        border-color 0.4s ease,
+        box-shadow 0.4s ease;
+}
+
+
+/* Different movement for each case */
+
+.case-item:nth-child(2) {
+
+    animation-delay:
+        -2.5s;
+}
+
+
+@keyframes caseFloat {
+
+    0%,
+    100% {
+
+        transform:
+            translateY(0)
+            rotate(-0.4deg);
+    }
+
+    50% {
+
+        transform:
+            translateY(-10px)
+            rotate(0.4deg);
+    }
+}
+
+
+/* =====================================================
+   MOVING GLOW
+   ===================================================== */
+
+.case-item::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 220px;
+
+    height: 220px;
+
+    top: -130px;
+
+    right: -100px;
+
+    border-radius: 50%;
+
+    background:
+        rgba(244,185,66,0.07);
+
+    filter:
+        blur(25px);
+
+    animation:
+        caseGlow 4s ease-in-out infinite alternate;
+}
+
+
+@keyframes caseGlow {
+
+    to {
+
+        transform:
+            translate(-50px, 70px)
+            scale(1.4);
+    }
+}
+
+
+/* =====================================================
+   SCANNING EDGE
+   ===================================================== */
+
+.case-item::after {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+
+    left: 0;
+
+    width: 3px;
+
+    height: 80px;
+
+    background:
+        linear-gradient(
+            transparent,
+            var(--amber),
+            transparent
+        );
+
+    box-shadow:
+        0 0 15px
+        rgba(244,185,66,0.5);
+
+    animation:
+        edgeScan 3s linear infinite;
+}
+
+
+@keyframes edgeScan {
+
+    0% {
+        top: -80px;
+    }
+
+    100% {
+        top: 100%;
+    }
+}
+
+
+.case-item:hover {
+
+    animation-play-state:
+        paused;
+
+    transform:
+        translateY(-15px)
+        rotate(0deg)
+        scale(1.025);
+
+    border-color:
+        rgba(244,185,66,0.5);
+
+    box-shadow:
+        0 40px 85px
+        rgba(0,0,0,0.5),
+
+        0 0 40px
+        rgba(244,185,66,0.06);
+}
+
+
+/* =====================================================
+   TOP
+   ===================================================== */
+
+.case-item-top {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    margin-bottom: 40px;
+}
+
+
+.case-number {
+
+    color: #718197;
+
+    font-family:
+        "IBM Plex Mono",
+        monospace;
+
+    font-size: 10px;
+
+    letter-spacing: 2px;
+}
+
+
+.case-number::after {
+
+    content:
+        " / ACTIVE";
+
+    color: var(--green);
+
+    font-size: 8px;
+
+    margin-left: 6px;
+}
+
+
+/* =====================================================
+   DIFFICULTY
+   ===================================================== */
+
+.difficulty {
+
+    padding:
+        5px 10px;
+
+    color: var(--green);
+
+    background:
+        rgba(85,199,138,0.06);
+
+    border:
+        1px solid
+        rgba(85,199,138,0.25);
+
+    border-radius: 3px;
+
+    font-family:
+        "IBM Plex Mono",
+        monospace;
+
+    font-size: 8px;
+
+    letter-spacing: 1.5px;
+
+    animation:
+        difficultyPulse 2s ease-in-out infinite;
+}
+
+
+@keyframes difficultyPulse {
+
+    50% {
+        box-shadow:
+            0 0 12px
+            rgba(85,199,138,0.08);
+    }
+}
+
+
+/* =====================================================
+   ICON
+   ===================================================== */
+
+.case-item-icon {
+
+    width: 90px;
+
+    height: 90px;
+
+    margin:
+        0 auto 30px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(244,185,66,0.13),
+            transparent 65%
+        );
+
+    border:
+        1px solid
+        rgba(244,185,66,0.4);
+
+    border-radius: 50%;
+
+    transition:
+        transform 0.5s ease,
+        box-shadow 0.5s ease;
+}
+
+
+.case-item-icon img {
+
+    width: 42px;
+
+    height: 42px;
+
+    display: block;
+
+    transition:
+        transform 0.5s ease;
+}
+
+
+.case-item:hover .case-item-icon {
+
+    transform:
+        rotate(8deg)
+        scale(1.08);
+
+    box-shadow:
+        0 0 35px
+        rgba(244,185,66,0.13);
+}
+
+
+.case-item:hover .case-item-icon img {
+
+    transform:
+        rotate(-8deg)
+        scale(1.1);
+}
+
+
+/* =====================================================
+   CONTENT
+   ===================================================== */
+
+.case-item h2 {
+
+    margin-bottom: 15px;
+
+    text-align: center;
+
+    font-size: 30px;
+}
+
+
+.case-item > p {
+
+    max-width: 600px;
+
+    margin:
+        0 auto 30px;
+
+    text-align: center;
+
+    color: var(--text-soft);
+
+    font-size: 14px;
+
+    line-height: 1.8;
+}
+
+
+/* =====================================================
+   DETAILS
+   ===================================================== */
+
+.case-details {
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 28px;
+
+    margin-bottom: 32px;
+}
+
+
+.case-details span {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    color: var(--text-soft);
+
+    font-family:
+        "IBM Plex Mono",
+        monospace;
+
+    font-size: 9px;
+}
+
+
+.case-details img {
+
+    width: 19px;
+
+    height: 19px;
+
+    transition:
+        transform 0.3s ease;
+}
+
+
+.case-item:hover .case-details img {
+
+    transform:
+        translateY(-3px);
+}
+
+
+/* =====================================================
+   BUTTON
+   ===================================================== */
+
+.investigate-button {
+
+    display: block;
+
+    width: fit-content;
+
+    margin: 0 auto;
+
+    padding:
+        13px 25px;
+
+    position: relative;
+
+    overflow: hidden;
+
+    color: #10151D;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--amber),
+            #D99B28
+        );
+
+    border-radius: 5px;
+
+    text-decoration: none;
+
+    font-size: 11px;
+
+    font-weight: 800;
+
+    letter-spacing: 1px;
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+
+.investigate-button::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+
+    left: -100%;
+
+    width: 70%;
+
+    height: 100%;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255,255,255,0.3),
+            transparent
+        );
+
+    transform:
+        skewX(-20deg);
+
+    transition:
+        left 0.6s ease;
+}
+
+
+.investigate-button:hover::before {
+
+    left: 140%;
+}
+
+
+.investigate-button:hover {
+
+    transform:
+        translateY(-4px);
+
+    box-shadow:
+        0 15px 35px
+        rgba(244,185,66,0.2);
+}
+
+
+/* =====================================================
+   COMING SOON
+   ===================================================== */
+
+.coming-soon {
+
+    max-width: 800px;
+
+    margin:
+        100px auto 0;
+
+    padding:
+        50px 30px;
+
+    text-align: center;
+
+    border-top:
+        1px solid var(--line);
+}
+
+
+.coming-soon h2 {
+
+    margin-bottom: 15px;
+
+    font-size: 27px;
+}
+
+
+.coming-soon > p:last-child {
+
+    color: var(--text-muted);
+
+    font-size: 14px;
+}
+
+
+/* =====================================================
+   RESPONSIVE
+   ===================================================== */
+
+@media (max-width: 850px) {
+
+    .cases-grid {
+
+        grid-template-columns:
+            1fr;
+    }
+}
+
+
+@media (max-width: 600px) {
+
+    .cases-section {
+
+        padding:
+            45px 5% 80px;
+    }
+
+    .case-item {
+
+        min-height: 430px;
+
+        padding: 30px 24px;
+    }
+
+    .case-details {
+
+        flex-direction: column;
+
+        align-items: center;
+
+        gap: 10px;
+    }
+}
+
+
+/* =====================================================
+   REDUCED MOTION
+   ===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .case-item {
+
+        animation: none;
+    }
+
+    .case-item::before,
+    .case-item::after {
+
+        animation: none;
+    }
+}
