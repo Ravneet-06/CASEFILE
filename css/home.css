@@ -1,0 +1,1603 @@
+/* =====================================================
+   CASEFILE HOME
+   ===================================================== */
+
+
+/* =====================================================
+   INTRO
+   ===================================================== */
+
+.case-intro {
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 999999;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(244,185,66,0.08),
+            transparent 25%
+        ),
+
+        #060A11;
+}
+
+
+.intro-content {
+
+    width: min(600px, 90%);
+
+    text-align: center;
+
+    animation:
+        introEnter 1s ease;
+}
+
+
+@keyframes introEnter {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            scale(0.94)
+            translateY(20px);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            scale(1)
+            translateY(0);
+    }
+}
+
+
+/* =====================================================
+   INTRO TOP
+   ===================================================== */
+
+.intro-top {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    margin-bottom: 55px;
+
+    color: #59687A;
+
+    font-family:
+        "IBM Plex Mono",
+        monospace;
+
+    font-size: 10px;
+
+    letter-spacing: 2px;
+}
+
+
+.intro-top span:last-child {
+
+    color: var(--amber);
+}
+
+
+/* =====================================================
+   SCAN SYMBOL
+   ===================================================== */
+
+.intro-symbol {
+
+    display: flex;
+
+    justify-content: center;
+
+    margin-bottom: 35px;
+}
+
+
+.scan-circle {
+
+    width: 110px;
+
+    height: 110px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    position: relative;
+
+    border:
+
+        1px solid
+        rgba(244,185,66,0.4);
+
+    border-radius: 50%;
+
+    background:
+        rgba(244,185,66,0.025);
+
+    box-shadow:
+
+        0 0 0 12px
+        rgba(244,185,66,0.025),
+
+        0 0 45px
+        rgba(244,185,66,0.08);
+
+    animation:
+        introPulse 2s ease-in-out infinite;
+}
+
+
+@keyframes introPulse {
+
+    0%,
+    100% {
+
+        box-shadow:
+            0 0 0 12px
+            rgba(244,185,66,0.02),
+
+            0 0 30px
+            rgba(244,185,66,0.05);
+    }
+
+    50% {
+
+        box-shadow:
+            0 0 0 18px
+            rgba(244,185,66,0.035),
+
+            0 0 60px
+            rgba(244,185,66,0.15);
+    }
+}
+
+
+.scan-circle img {
+
+    width: 42px;
+
+    height: 42px;
+
+    display: block;
+}
+
+
+/* scanning line */
+
+.scan-line {
+
+    position: absolute;
+
+    left: 10px;
+
+    right: 10px;
+
+    height: 1px;
+
+    background: var(--amber);
+
+    box-shadow:
+        0 0 12px var(--amber);
+
+    animation:
+        scan 1.5s ease-in-out infinite;
+}
+
+
+@keyframes scan {
+
+    0% {
+
+        top: 10px;
+
+        opacity: 0;
+    }
+
+    20% {
+
+        opacity: 1;
+    }
+
+    50% {
+
+        top: 50%;
+    }
+
+    80% {
+
+        opacity: 1;
+    }
+
+    100% {
+
+        top: calc(100% - 10px);
+
+        opacity: 0;
+    }
+}
+
+
+/* =====================================================
+   INTRO TEXT
+   ===================================================== */
+
+.intro-label {
+
+    color: var(--text-muted);
+
+    font-family:
+        "IBM Plex Mono",
+        monospace;
+
+    font-size: 10px;
+
+    letter-spacing: 3px;
+
+    margin-bottom: 15px;
+}
+
+
+.intro-title {
+
+    margin-bottom: 20px;
+
+    font-family:
+        "Space Grotesk",
+        sans-serif;
+
+    font-size:
+        clamp(50px, 8vw, 82px);
+
+    letter-spacing: 9px;
+
+    color: var(--text);
+
+    text-shadow:
+        0 0 30px
+        rgba(244,185,66,0.08);
+}
+
+
+.intro-status {
+
+    color: #8492A4;
+
+    font-family:
+        "IBM Plex Mono",
+        monospace;
+
+    font-size: 11px;
+
+    letter-spacing: 1px;
+
+    margin-bottom: 25px;
+}
+
+
+/* =====================================================
+   LOADING BAR
+   ===================================================== */
+
+.loading-bar {
+
+    width: 260px;
+
+    height: 2px;
+
+    margin: 0 auto 28px;
+
+    background: #1C2737;
+
+    overflow: hidden;
+}
+
+
+.loading-bar span {
+
+    display: block;
+
+    width: 0;
+
+    height: 100%;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            var(--amber),
+            transparent
+        );
+
+    box-shadow:
+        0 0 15px
+        rgba(244,185,66,0.8);
+
+    animation:
+        loading 2.3s ease forwards;
+}
+
+
+@keyframes loading {
+
+    to {
+        width: 100%;
+    }
+}
+
+
+.intro-warning {
+
+    color: var(--amber);
+
+    font-family:
+        "IBM Plex Mono",
+        monospace;
+
+    font-size: 9px;
+
+    letter-spacing: 3px;
+
+    animation:
+        blinkWarning 1.2s ease-in-out infinite;
+}
+
+
+@keyframes blinkWarning {
+
+    50% {
+        opacity: 0.4;
+    }
+}
+
+
+.case-intro.hide {
+
+    animation:
+        introExit 0.8s ease forwards;
+}
+
+
+@keyframes introExit {
+
+    to {
+
+        opacity: 0;
+
+        visibility: hidden;
+
+        transform:
+            scale(1.04);
+    }
+}
+
+
+/* =====================================================
+   HERO
+   ===================================================== */
+
+.hero {
+
+    min-height:
+        calc(100vh - 72px);
+
+    padding:
+        90px 7%;
+
+    display: grid;
+
+    grid-template-columns:
+        1.1fr 0.9fr;
+
+    align-items: center;
+
+    gap: 70px;
+
+    position: relative;
+
+    overflow: hidden;
+}
+
+
+/* animated scanning beam */
+
+.hero::after {
+
+    content: "";
+
+    position: absolute;
+
+    left: -20%;
+
+    top: 0;
+
+    width: 1px;
+
+    height: 100%;
+
+    background:
+        linear-gradient(
+            transparent,
+            rgba(244,185,66,0.35),
+            transparent
+        );
+
+    box-shadow:
+        0 0 20px
+        rgba(244,185,66,0.2);
+
+    animation:
+        heroScan 8s linear infinite;
+}
+
+
+@keyframes heroScan {
+
+    from {
+        left: -5%;
+    }
+
+    to {
+        left: 105%;
+    }
+}
+
+
+/* =====================================================
+   HERO CONTENT
+   ===================================================== */
+
+.hero-content {
+
+    position: relative;
+
+    z-index: 2;
+
+    animation:
+        heroContentIn 1s ease 0.3s both;
+}
+
+
+@keyframes heroContentIn {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(30px);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0);
+    }
+}
+
+
+.hero h1 {
+
+    margin:
+        12px 0 25px;
+
+    font-size:
+        clamp(44px, 5vw, 72px);
+
+    line-height: 1.05;
+
+    letter-spacing: -2px;
+}
+
+
+.hero h1 span {
+
+    display: block;
+
+    color: var(--amber);
+
+    text-shadow:
+        0 0 30px
+        rgba(244,185,66,0.12);
+}
+
+
+.hero-description {
+
+    max-width: 620px;
+
+    margin-bottom: 35px;
+
+    color: var(--text-soft);
+
+    font-size: 16px;
+
+    line-height: 1.9;
+}
+
+
+/* =====================================================
+   BUTTONS
+   ===================================================== */
+
+.hero-buttons {
+
+    display: flex;
+
+    gap: 15px;
+}
+
+
+.primary-button,
+.secondary-button {
+
+    min-height: 50px;
+
+    padding:
+        0 25px;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    position: relative;
+
+    overflow: hidden;
+
+    text-decoration: none;
+
+    border-radius: 5px;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+
+/* moving highlight */
+
+.primary-button::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+
+    left: -100%;
+
+    width: 70%;
+
+    height: 100%;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255,255,255,0.25),
+            transparent
+        );
+
+    transform: skewX(-20deg);
+
+    transition: left 0.6s ease;
+}
+
+
+.primary-button:hover::before {
+
+    left: 140%;
+}
+
+
+.primary-button {
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--amber),
+            #D99B28
+        );
+
+    color: #10151D;
+
+    box-shadow:
+        0 10px 30px
+        rgba(244,185,66,0.12);
+}
+
+
+.primary-button:hover {
+
+    transform:
+        translateY(-4px);
+
+    box-shadow:
+        0 18px 40px
+        rgba(244,185,66,0.22);
+}
+
+
+.secondary-button {
+
+    color: var(--text);
+
+    border:
+        1px solid
+        var(--line-bright);
+
+    background:
+        rgba(255,255,255,0.025);
+}
+
+
+.secondary-button:hover {
+
+    transform:
+        translateY(-4px);
+
+    border-color:
+        rgba(244,185,66,0.5);
+
+    color: var(--amber);
+}
+
+
+/* =====================================================
+   HERO CASE
+   ===================================================== */
+
+.hero-case {
+
+    display: flex;
+
+    justify-content: center;
+
+    position: relative;
+
+    z-index: 2;
+}
+
+
+/* =====================================================
+   FLOATING CASE CARD
+   ===================================================== */
+
+.case-card {
+
+    width: 100%;
+
+    max-width: 410px;
+
+    min-height: 480px;
+
+    padding: 32px;
+
+    position: relative;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    overflow: hidden;
+
+    background:
+
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,0.045),
+            transparent 40%
+        ),
+
+        linear-gradient(
+            160deg,
+            #152136,
+            #0D1727
+        );
+
+    border:
+        1px solid
+        rgba(119,149,184,0.3);
+
+    border-radius: 12px;
+
+    box-shadow:
+        0 35px 80px
+        rgba(0,0,0,0.45),
+
+        0 0 50px
+        rgba(53,91,132,0.06);
+
+    animation:
+        floatingCard 5s ease-in-out infinite;
+
+    transition:
+        transform 0.5s ease,
+        border-color 0.4s ease,
+        box-shadow 0.4s ease;
+}
+
+
+@keyframes floatingCard {
+
+    0%,
+    100% {
+
+        transform:
+            translateY(0)
+            rotate(-1deg);
+    }
+
+    50% {
+
+        transform:
+            translateY(-13px)
+            rotate(1deg);
+    }
+}
+
+
+/* card glow */
+
+.case-card::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 200px;
+
+    height: 200px;
+
+    top: -100px;
+
+    right: -100px;
+
+    border-radius: 50%;
+
+    background:
+        rgba(244,185,66,0.08);
+
+    filter:
+        blur(30px);
+
+    animation:
+        cardGlow 4s ease-in-out infinite alternate;
+}
+
+
+@keyframes cardGlow {
+
+    to {
+
+        transform:
+            scale(1.5);
+
+        opacity: 0.4;
+    }
+}
+
+
+/* scanning line */
+
+.case-card::after {
+
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+
+    width: 100%;
+
+    height: 1px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(244,185,66,0.55),
+            transparent
+        );
+
+    box-shadow:
+        0 0 12px
+        rgba(244,185,66,0.25);
+
+    animation:
+        cardScan 4s linear infinite;
+}
+
+
+@keyframes cardScan {
+
+    from {
+        top: 0;
+    }
+
+    to {
+        top: 100%;
+    }
+}
+
+
+.case-card:hover {
+
+    animation-play-state:
+        paused;
+
+    transform:
+        translateY(-16px)
+        rotate(0deg)
+        scale(1.025);
+
+    border-color:
+        rgba(244,185,66,0.55);
+
+    box-shadow:
+        0 45px 100px
+        rgba(0,0,0,0.55),
+
+        0 0 50px
+        rgba(244,185,66,0.08);
+}
+
+
+/* =====================================================
+   CARD HEADER
+   ===================================================== */
+
+.case-card-header {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    margin-bottom: 55px;
+
+    color: var(--text-muted);
+
+    font-family:
+        "IBM Plex Mono",
+        monospace;
+
+    font-size: 10px;
+
+    letter-spacing: 2px;
+}
+
+
+.case-card-header span:last-child {
+
+    color: var(--amber);
+}
+
+
+/* =====================================================
+   CASE ICON
+   ===================================================== */
+
+.case-icon {
+
+    width: 92px;
+
+    height: 92px;
+
+    margin:
+        0 auto 28px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border:
+        1px solid
+        rgba(244,185,66,0.4);
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(244,185,66,0.12),
+            transparent 65%
+        );
+
+    animation:
+        iconPulse 2.5s ease-in-out infinite;
+}
+
+
+@keyframes iconPulse {
+
+    0%,
+    100% {
+
+        box-shadow:
+            0 0 0
+            rgba(244,185,66,0);
+    }
+
+    50% {
+
+        box-shadow:
+            0 0 30px
+            rgba(244,185,66,0.12);
+    }
+}
+
+
+.case-icon img {
+
+    width: 42px;
+
+    height: 42px;
+
+    display: block;
+
+    transition:
+        transform 0.4s ease;
+}
+
+
+.case-card:hover .case-icon img {
+
+    transform:
+        rotate(15deg)
+        scale(1.12);
+}
+
+
+/* =====================================================
+   CASE CONTENT
+   ===================================================== */
+
+.card-label {
+
+    margin-bottom: 10px;
+
+    text-align: center;
+
+    color: var(--amber);
+
+    font-family:
+        "IBM Plex Mono",
+        monospace;
+
+    font-size: 10px;
+
+    letter-spacing: 2px;
+}
+
+
+.case-card h2 {
+
+    margin-bottom: 12px;
+
+    text-align: center;
+
+    font-size: 30px;
+}
+
+
+.case-card > p:not(.card-label) {
+
+    margin-bottom: 30px;
+
+    text-align: center;
+
+    color: var(--text-soft);
+}
+
+
+/* =====================================================
+   STATUS
+   ===================================================== */
+
+.case-status {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 9px;
+
+    color: var(--text-soft);
+
+    font-family:
+        "IBM Plex Mono",
+        monospace;
+
+    font-size: 10px;
+
+    letter-spacing: 1px;
+}
+
+
+.status-dot {
+
+    width: 7px;
+
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: var(--green);
+
+    box-shadow:
+        0 0 12px
+        rgba(85,199,138,0.7);
+
+    animation:
+        statusBlink 1.5s ease-in-out infinite;
+}
+
+
+@keyframes statusBlink {
+
+    50% {
+        opacity: 0.35;
+        transform: scale(0.7);
+    }
+}
+
+
+/* =====================================================
+   HOW IT WORKS
+   ===================================================== */
+
+.how-it-works {
+
+    padding:
+        120px 7%;
+
+    position: relative;
+
+    background:
+        linear-gradient(
+            180deg,
+            #0A111D,
+            #080E18
+        );
+
+    overflow: hidden;
+}
+
+
+.section-heading {
+
+    max-width: 700px;
+
+    margin:
+        0 auto 65px;
+
+    text-align: center;
+}
+
+
+.section-heading h2 {
+
+    margin:
+        12px 0 15px;
+
+    font-size: 42px;
+}
+
+
+.section-heading p:last-child {
+
+    color: var(--text-soft);
+}
+
+
+/* =====================================================
+   STEP GRID
+   ===================================================== */
+
+.steps {
+
+    max-width: 1200px;
+
+    margin: 0 auto;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 20px;
+
+    position: relative;
+}
+
+
+/* =====================================================
+   CONNECTING EVIDENCE LINE
+   ===================================================== */
+
+.steps::before {
+
+    content: "";
+
+    position: absolute;
+
+    left: 5%;
+
+    right: 5%;
+
+    top: 50%;
+
+    height: 1px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(201,75,75,0.7),
+            rgba(244,185,66,0.5),
+            transparent
+        );
+
+    animation:
+        evidenceLine 3s ease-in-out infinite alternate;
+}
+
+
+@keyframes evidenceLine {
+
+    from {
+        opacity: 0.25;
+    }
+
+    to {
+        opacity: 0.8;
+    }
+}
+
+
+/* =====================================================
+   STEP CARD
+   ===================================================== */
+
+.step-card {
+
+    min-height: 275px;
+
+    padding: 32px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    position: relative;
+
+    z-index: 2;
+
+    text-align: center;
+
+    background:
+        linear-gradient(
+            145deg,
+            #142034,
+            #0E1726
+        );
+
+    border:
+        1px solid
+        rgba(119,149,184,0.22);
+
+    border-radius: 10px;
+
+    box-shadow:
+        0 20px 50px
+        rgba(0,0,0,0.28);
+
+    animation:
+        stepFloat 4.5s ease-in-out infinite;
+}
+
+
+.step-card:nth-child(2) {
+    animation-delay: -1s;
+}
+
+
+.step-card:nth-child(3) {
+    animation-delay: -2s;
+}
+
+
+.step-card:nth-child(4) {
+    animation-delay: -3s;
+}
+
+
+@keyframes stepFloat {
+
+    0%,
+    100% {
+
+        transform:
+            translateY(0);
+    }
+
+    50% {
+
+        transform:
+            translateY(-8px);
+    }
+}
+
+
+.step-card:hover {
+
+    animation-play-state:
+        paused;
+
+    transform:
+        translateY(-14px)
+        scale(1.035);
+
+    border-color:
+        rgba(244,185,66,0.5);
+
+    box-shadow:
+        0 30px 65px
+        rgba(0,0,0,0.45),
+
+        0 0 35px
+        rgba(244,185,66,0.07);
+}
+
+
+/* =====================================================
+   STEP NUMBER
+   ===================================================== */
+
+.step-number {
+
+    position: absolute;
+
+    top: 18px;
+
+    left: 20px;
+
+    color: var(--text-muted);
+
+    font-family:
+        "IBM Plex Mono",
+        monospace;
+
+    font-size: 10px;
+
+    letter-spacing: 2px;
+}
+
+
+/* =====================================================
+   STEP ICON
+   ===================================================== */
+
+.step-icon {
+
+    width: 62px;
+
+    height: 62px;
+
+    margin-bottom: 22px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background:
+        rgba(244,185,66,0.05);
+
+    border:
+        1px solid
+        rgba(244,185,66,0.25);
+
+    border-radius: 50%;
+
+    transition:
+        transform 0.4s ease,
+        background 0.4s ease;
+}
+
+
+.step-icon img {
+
+    width: 30px;
+
+    height: 30px;
+
+    display: block;
+}
+
+
+.step-card:hover .step-icon {
+
+    transform:
+        rotate(360deg);
+
+    background:
+        rgba(244,185,66,0.10);
+}
+
+
+/* =====================================================
+   STEP TEXT
+   ===================================================== */
+
+.step-card h3 {
+
+    margin-bottom: 10px;
+
+    font-size: 20px;
+}
+
+
+.step-card p {
+
+    color: var(--text-soft);
+
+    font-size: 13px;
+}
+
+
+/* =====================================================
+   FEATURES
+   ===================================================== */
+
+.features {
+
+    padding:
+        120px 7%;
+
+    background:
+        #080E18;
+}
+
+
+.feature-grid {
+
+    max-width: 1100px;
+
+    margin: 0 auto;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 20px;
+}
+
+
+.feature {
+
+    padding: 35px;
+
+    min-height: 190px;
+
+    position: relative;
+
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            145deg,
+            #121E30,
+            #0D1625
+        );
+
+    border:
+        1px solid
+        rgba(119,149,184,0.2);
+
+    border-radius: 10px;
+
+    transition:
+        transform 0.4s ease,
+        border-color 0.4s ease;
+}
+
+
+.feature::after {
+
+    content: "";
+
+    position: absolute;
+
+    left: -100%;
+
+    bottom: 0;
+
+    width: 100%;
+
+    height: 2px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            var(--amber),
+            transparent
+        );
+
+    transition:
+        left 0.6s ease;
+}
+
+
+.feature:hover {
+
+    transform:
+        translateY(-8px);
+
+    border-color:
+        rgba(244,185,66,0.4);
+}
+
+
+.feature:hover::after {
+
+    left: 100%;
+}
+
+
+.feature span {
+
+    display: block;
+
+    margin-bottom: 22px;
+
+    color: var(--amber);
+
+    font-family:
+        "IBM Plex Mono",
+        monospace;
+
+    font-size: 10px;
+
+    letter-spacing: 2px;
+}
+
+
+.feature h3 {
+
+    margin-bottom: 10px;
+
+    font-size: 21px;
+}
+
+
+.feature p {
+
+    color: var(--text-soft);
+
+    font-size: 14px;
+}
+
+
+/* =====================================================
+   RESPONSIVE
+   ===================================================== */
+
+@media (max-width: 900px) {
+
+    .hero {
+
+        grid-template-columns: 1fr;
+    }
+
+    .hero-case {
+
+        margin-top: 30px;
+    }
+
+    .steps {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+    .steps::before {
+
+        display: none;
+    }
+}
+
+
+@media (max-width: 600px) {
+
+    .hero {
+
+        padding:
+            70px 5%;
+    }
+
+    .hero-buttons {
+
+        flex-direction: column;
+    }
+
+    .primary-button,
+    .secondary-button {
+
+        width: 100%;
+    }
+
+    .steps {
+
+        grid-template-columns: 1fr;
+    }
+
+    .feature-grid {
+
+        grid-template-columns: 1fr;
+    }
+
+    .case-card {
+
+        min-height: 430px;
+    }
+}
+
+
+/* =====================================================
+   REDUCED MOTION
+   ===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .case-card,
+    .step-card {
+
+        animation: none;
+    }
+
+    .hero::after,
+    .steps::before {
+
+        display: none;
+    }
+}
